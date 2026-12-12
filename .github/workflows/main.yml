@@ -14,13 +14,13 @@ jobs:
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           projectPath: .
           unityVersion: 2022.3.62f1
           targetPlatform: Android
-          androidAppBundle: false
           buildName: 3dHayattaKalma
           buildsPath: build
       - name: Upload APK
