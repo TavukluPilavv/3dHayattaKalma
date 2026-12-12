@@ -319,7 +319,7 @@ func _cast_fishing() -> void:
 
 func _collect_fishing() -> void:
 	if fishing_ready:
-		var item := ITEMS[rng.randi_range(0, 4)]
+		var item: String = str(ITEMS[rng.randi_range(0, 4)])
 		_add_item(item, 1)
 		fishing_ready = false
 		status_label.text = item + " toplandı!"
