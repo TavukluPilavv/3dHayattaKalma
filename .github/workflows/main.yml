@@ -1,32 +1,41 @@
 name: Build 3D Hayatta Kalma Android APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
+permissions:
+  contents: read
+
 jobs:
-  build:
-    name: Unity Android APK
+  android:
+    name: Export Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build APK
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
+      - name: Build APK with Godot
+        uses: firebelley/godot-export@v5.2.0
         with:
-          projectPath: .
-          unityVersion: 2022.3.62f1
-          targetPlatform: Android
-          buildName: 3dHayattaKalma
-          buildsPath: build
+          godot_version: 4.3.0
+          export_templates: true
+          presets: Android
+          project_path: .
+          relative_project_path: .
+          output_path: build
+          archive_output: false
+
+      - name: Find APK
+        run: |
+          find . -type f -name "*.apk" -print
+          test -n "$(find . -type f -name "*.apk" -print -quit)"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: 3dHayattaKalma-Android-APK
-          path: build/Android/*.apk
+          path: "**/*.apk"
           if-no-files-found: error
           retention-days: 14
