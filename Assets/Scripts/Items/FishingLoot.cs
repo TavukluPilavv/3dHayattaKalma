@@ -1,49 +1,26 @@
 using UnityEngine;
-
 public class FishingLoot : MonoBehaviour
 {
-    [SerializeField] SurvivalInventory inventory;
-    [SerializeField] Transform lootSpawnPoint;
-    [SerializeField] float pullSpeed = 2.2f;
-    [SerializeField] float catchDistance = 1.1f;
-    [SerializeField] string[] possibleLoot = { "wood", "plastic", "scrap", "leaf" };
-    [SerializeField] GameObject lootVisualPrefab;
-    GameObject currentLoot;
-    string currentItem;
-    bool isPulling;
-    bool readyToCollect;
-
-    public bool IsReadyToCollect => readyToCollect;
-
+    SurvivalInventory inventory;Transform raft;GameObject bait;string item="plastic";bool pulling,ready;
+    public bool IsReadyToCollect=>ready;
+    public void Configure(SurvivalInventory bag,Transform raftTransform){inventory=bag;raft=raftTransform;}
     public void CastFishingLine()
     {
-        if (isPulling || readyToCollect || !lootSpawnPoint || possibleLoot.Length == 0) return;
-        currentItem = possibleLoot[Random.Range(0, possibleLoot.Length)];
-        Vector3 start = lootSpawnPoint.position + Vector3.down * 5f + lootSpawnPoint.forward * 7f;
-        currentLoot = lootVisualPrefab ? Instantiate(lootVisualPrefab, start, Quaternion.identity) : GameObject.CreatePrimitive(PrimitiveType.Cube);
-        if (!lootVisualPrefab) currentLoot.transform.position = start;
-        isPulling = true;
+        if(pulling||ready||!raft)return;
+        item=new[]{"plastic","wood","scrap","food","water"}[Random.Range(0,5)];
+        bait=GameObject.CreatePrimitive(PrimitiveType.Sphere);bait.name="Fishing Supply";
+        bait.transform.position=raft.position+new Vector3(0,-.5f,8);bait.transform.localScale=Vector3.one*.35f;
+        bait.GetComponent<Renderer>().material.color=new Color(.75f,.55f,.2f);pulling=true;
     }
-
     void Update()
     {
-        if (!isPulling || !currentLoot) return;
-        currentLoot.transform.position = Vector3.MoveTowards(currentLoot.transform.position, lootSpawnPoint.position, pullSpeed * Time.deltaTime);
-        if (Vector3.Distance(currentLoot.transform.position, lootSpawnPoint.position) <= catchDistance)
-        {
-            isPulling = false;
-            readyToCollect = true;
-        }
+        if(!pulling||!bait||!raft)return;
+        bait.transform.position=Vector3.MoveTowards(bait.transform.position,raft.position+Vector3.forward*2,2.1f*Time.deltaTime);
+        if(Vector3.Distance(bait.transform.position,raft.position)<2.3f){pulling=false;ready=true;}
     }
-
     public void Collect()
     {
-        if (!readyToCollect || !inventory) return;
-        if (inventory.Add(currentItem))
-        {
-            if (currentLoot) Destroy(currentLoot);
-            currentLoot = null;
-            readyToCollect = false;
-        }
+        if(!ready||!inventory)return;
+        if(inventory.Add(item,1)){if(bait)Destroy(bait);bait=null;ready=false;}
     }
 }
