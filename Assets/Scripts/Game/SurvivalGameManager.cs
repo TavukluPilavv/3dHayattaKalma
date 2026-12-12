@@ -21,12 +21,18 @@ public class SurvivalGameManager : MonoBehaviour
         Player=GameObject.Find("Survivor")?.transform;
         Raft=GameObject.Find("Player Raft")?.transform;
         if(Player){var control=Player.GetComponent<ThirdPersonRaftController>();if(control)control.SetCamera(Camera.main?Camera.main.transform:null);}
-        if(Raft&&Camera.main){var follow=Camera.main.gameObject.AddComponent<FollowCamera>();follow.target=Player;}
+        if(Camera.main)
+        {
+            var follow=Camera.main.gameObject.AddComponent<FollowCamera>();
+            var ship=GameObject.Find("Sinking Ship");
+            follow.target=ship?ship.transform:Player;
+            Invoke(nameof(SwitchCameraToPlayer),6.5f);
+        }
         var rod=gameObject.AddComponent<FishingLoot>();rod.Configure(Inventory,Raft);
         var hud=new GameObject("Survival HUD").AddComponent<SurvivalHUD>();hud.Configure(this,rod);
         Invoke(nameof(FinishIntro),7f);
     }
-    void FinishIntro(){introFinished=true;}
+    void FinishIntro(){introFinished=true;}\n    void SwitchCameraToPlayer(){var follow=Camera.main?Camera.main.GetComponent<FollowCamera>():null;if(follow)follow.target=Player;}
     void Update()
     {
         if(!introFinished)return;
