@@ -19,11 +19,21 @@ public class SurvivalHUD : MonoBehaviour
         MakeButton(c.transform,"AL",new Vector2(.68f,.12f),new Vector2(.82f,.23f),Collect);
         MakeButton(c.transform,"YE",new Vector2(.02f,.1f),new Vector2(.13f,.2f),()=>game.UseFood());
         MakeButton(c.transform,"İÇ",new Vector2(.15f,.1f),new Vector2(.26f,.2f),()=>game.Drink());
+        var joyArea=new GameObject("Touch Joystick",typeof(Image),typeof(MobileJoystick));joyArea.transform.SetParent(c.transform,false);
+        var jr=joyArea.GetComponent<RectTransform>();jr.anchorMin=new Vector2(.035f,.22f);jr.anchorMax=new Vector2(.22f,.55f);jr.offsetMin=Vector2.zero;jr.offsetMax=Vector2.zero;
+        joyArea.GetComponent<Image>().color=new Color(.8f,.85f,.9f,.18f);
+        var knob=new GameObject("Joystick Handle",typeof(Image));knob.transform.SetParent(joyArea.transform,false);
+        var kr=knob.GetComponent<RectTransform>();kr.anchorMin=new Vector2(.5f,.5f);kr.anchorMax=new Vector2(.5f,.5f);kr.sizeDelta=new Vector2(95,95);
+        knob.GetComponent<Image>().color=new Color(.85f,.9f,1f,.55f);
+        var joystick=joyArea.GetComponent<MobileJoystick>();joystick.SetHandle(kr);
+        var playerControl=game.Player?game.Player.GetComponent<ThirdPersonRaftController>():null;
+        joystick.OnValueChanged=value=>{if(playerControl)playerControl.SetMobileMove(value);};
         inventoryPanel=new GameObject("Inventory Panel",typeof(Image));inventoryPanel.transform.SetParent(c.transform,false);
         var p=inventoryPanel.GetComponent<RectTransform>();p.anchorMin=new Vector2(.28f,.15f);p.anchorMax=new Vector2(.72f,.86f);p.offsetMin=Vector2.zero;p.offsetMax=Vector2.zero;
         inventoryPanel.GetComponent<Image>().color=new Color(.18f,.105f,.055f,.97f);
         inventoryText=MakeText(inventoryPanel.transform,"",new Vector2(.04f,.12f),new Vector2(.96f,.95f),25);inventoryText.alignment=TextAnchor.UpperLeft;
-        MakeButton(inventoryPanel.transform,"KAPAT",new Vector2(.72f,.01f),new Vector2(.98f,.12f),ToggleInventory);inventoryPanel.SetActive(false);
+        MakeButton(inventoryPanel.transform,"SAL GELİŞTİR",new Vector2(.36f,.01f),new Vector2(.72f,.12f),CraftUpgrade);
+        MakeButton(inventoryPanel.transform,"KAPAT",new Vector2(.75f,.01f),new Vector2(.98f,.12f),ToggleInventory);inventoryPanel.SetActive(false);
     }
     Slider MakeBar(Transform parent,Vector2 a,Color color)
     {
@@ -44,7 +54,7 @@ public class SurvivalHUD : MonoBehaviour
     }
     void ToggleInventory(){inventoryPanel.SetActive(!inventoryPanel.activeSelf);RefreshInventory();}
     void RefreshInventory(){string s="ENVANTER • 15 SLOT\n\n";for(int i=0;i<15;i++){var slot=game.Inventory.Slots[i];s+=(i+1).ToString("00")+"   "+(slot==null?"—":slot.itemId+" x"+slot.amount)+"\n";}s+="\nÜRETİM TARİFLERİ\n3 Odun + 2 Hurda → Sal Güçlendirmesi\n1 Odun + 2 Plastik → Olta";inventoryText.text=s;}
-    void Cast(){fishing.CastFishingLine();prompt.text="Olta atıldı...";}
+    void CraftUpgrade(){prompt.text=game.CraftRaftUpgrade()?"Sal güçlendirildi!":"3 odun ve 2 hurda gerekli.";}\n    void Cast(){fishing.CastFishingLine();prompt.text="Olta atıldı...";}
     void Collect(){if(fishing.IsReadyToCollect){fishing.Collect();prompt.text="Eşya toplandı!";}else prompt.text="Eşya yaklaşınca AL'ya bas!";}
     void Update(){if(!game)return;hunger.value=game.Hunger;thirst.value=game.Thirst;if(inventoryPanel.activeSelf)RefreshInventory();if(fishing.IsReadyToCollect)prompt.text="ŞİMDİ AL!";}
 }
