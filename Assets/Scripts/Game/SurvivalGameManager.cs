@@ -46,4 +46,15 @@ public class SurvivalGameManager : MonoBehaviour
     public bool Collect(string id)=>Inventory.Add(id,1);
     public void UseFood(){if(Inventory.Remove("food",1))Hunger=Mathf.Min(100,Hunger+28);}
     public void Drink(){if(Inventory.Remove("water",1))Thirst=Mathf.Min(100,Thirst+35);}
+    public bool CraftRaftUpgrade()
+    {
+        if(!Inventory.Has("wood",3)||!Inventory.Has("scrap",2)||!Raft)return false;
+        Inventory.Remove("wood",3);Inventory.Remove("scrap",2);
+        var plank=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        plank.name="Crafted Raft Reinforcement";plank.transform.SetParent(Raft);
+        plank.transform.localPosition=new Vector3(Random.Range(-1.3f,1.3f),.42f,Random.Range(-.8f,.8f));
+        plank.transform.localScale=new Vector3(.65f,.16f,.28f);
+        plank.GetComponent<Renderer>().material.color=new Color(.48f,.29f,.13f);
+        return true;
+    }
 }
