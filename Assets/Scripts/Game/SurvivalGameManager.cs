@@ -17,9 +17,14 @@ public class SurvivalGameManager : MonoBehaviour
     }
     IEnumerator Start()
     {
-        yield return null;
-        Player=GameObject.Find("Survivor")?.transform;
-        Raft=GameObject.Find("Player Raft")?.transform;
+        while (Player == null || Raft == null)
+        {
+            var playerObject = GameObject.Find("Survivor");
+            var raftObject = GameObject.Find("Player Raft");
+            Player = playerObject ? playerObject.transform : null;
+            Raft = raftObject ? raftObject.transform : null;
+            if (Player == null || Raft == null) yield return null;
+        }
         if(Player){var control=Player.GetComponent<ThirdPersonRaftController>();if(control)control.SetCamera(Camera.main?Camera.main.transform:null);}
         if(Camera.main)
         {
