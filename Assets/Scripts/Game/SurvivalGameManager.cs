@@ -37,7 +37,8 @@ public class SurvivalGameManager : MonoBehaviour
         var hud=new GameObject("Survival HUD").AddComponent<SurvivalHUD>();hud.Configure(this,rod);
         Invoke(nameof(FinishIntro),7f);
     }
-    void FinishIntro(){introFinished=true;}\n    void SwitchCameraToPlayer(){var follow=Camera.main?Camera.main.GetComponent<FollowCamera>():null;if(follow)follow.target=Player;}
+    void FinishIntro(){introFinished=true;}
+    void SwitchCameraToPlayer(){var follow=Camera.main?Camera.main.GetComponent<FollowCamera>():null;if(follow)follow.target=Player;}
     void Update()
     {
         if(!introFinished)return;
