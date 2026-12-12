@@ -54,7 +54,8 @@ public class SurvivalHUD : MonoBehaviour
     }
     void ToggleInventory(){inventoryPanel.SetActive(!inventoryPanel.activeSelf);RefreshInventory();}
     void RefreshInventory(){string s="ENVANTER • 15 SLOT\n\n";for(int i=0;i<15;i++){var slot=game.Inventory.Slots[i];s+=(i+1).ToString("00")+"   "+(slot==null?"—":slot.itemId+" x"+slot.amount)+"\n";}s+="\nÜRETİM TARİFLERİ\n3 Odun + 2 Hurda → Sal Güçlendirmesi\n1 Odun + 2 Plastik → Olta";inventoryText.text=s;}
-    void CraftUpgrade(){prompt.text=game.CraftRaftUpgrade()?"Sal güçlendirildi!":"3 odun ve 2 hurda gerekli.";}\n    void Cast(){fishing.CastFishingLine();prompt.text="Olta atıldı...";}
+    void CraftUpgrade(){prompt.text=game.CraftRaftUpgrade()?"Sal güçlendirildi!":"3 odun ve 2 hurda gerekli.";}
+    void Cast(){fishing.CastFishingLine();prompt.text="Olta atıldı...";}
     void Collect(){if(fishing.IsReadyToCollect){fishing.Collect();prompt.text="Eşya toplandı!";}else prompt.text="Eşya yaklaşınca AL'ya bas!";}
     void Update(){if(!game)return;hunger.value=game.Hunger;thirst.value=game.Thirst;if(inventoryPanel.activeSelf)RefreshInventory();if(fishing.IsReadyToCollect)prompt.text="ŞİMDİ AL!";}
 }
