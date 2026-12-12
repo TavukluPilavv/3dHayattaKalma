@@ -43,6 +43,7 @@ public class SurvivalGameBootstrap : MonoBehaviour
         ocean.transform.localScale = new Vector3(1000, 1, 1000);
         ocean.GetComponent<Renderer>().material = MakeMaterial(new Color(0.015f, 0.16f, 0.23f), 0.75f);
         BuildRaft();
+        BuildShipIntro();
         BuildPlayer();
         BuildStorm();
         var cycle = sunObj.AddComponent<DayNightCycle>();
@@ -85,6 +86,22 @@ public class SurvivalGameBootstrap : MonoBehaviour
         mast.transform.localPosition = new Vector3(0, 1.4f, 0.35f);
         mast.transform.localScale = new Vector3(0.12f, 1.4f, 0.12f);
         mast.GetComponent<Renderer>().material = MakeMaterial(new Color(0.2f, 0.12f, 0.07f), 0.15f);
+    }
+
+    void BuildShipIntro()
+    {
+        var ship=new GameObject("Sinking Ship");
+        ship.transform.position=new Vector3(0,1.2f,17f);
+        ship.AddComponent<ShipSinkingSequence>();
+        var hull=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        hull.transform.SetParent(ship.transform);hull.transform.localPosition=Vector3.zero;hull.transform.localScale=new Vector3(7f,1.3f,15f);
+        hull.GetComponent<Renderer>().material=MakeMaterial(new Color(.12f,.13f,.15f),.25f);
+        var deck=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        deck.transform.SetParent(ship.transform);deck.transform.localPosition=new Vector3(0,1f,-1f);deck.transform.localScale=new Vector3(6f,.6f,8f);
+        deck.GetComponent<Renderer>().material=MakeMaterial(new Color(.28f,.2f,.14f),.2f);
+        var mast=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        mast.transform.SetParent(ship.transform);mast.transform.localPosition=new Vector3(0,4f,1f);mast.transform.localScale=new Vector3(.22f,3f,.22f);
+        mast.GetComponent<Renderer>().material=MakeMaterial(new Color(.12f,.08f,.05f),.1f);
     }
 
     void BuildPlayer()
